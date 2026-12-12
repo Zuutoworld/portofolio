@@ -179,11 +179,9 @@ Urutannya:
 - [x] `<time datetime>` sudah diperbarui
 - [x] `npm run build` dijalankan ulang
 - [x] Teruji tanpa JavaScript — semua isi tetap terbaca
+- [x] CV diperkecil ke **476 KB** (dari 7,6 MB)
 - [ ] `canonical` + `og:url` diaktifkan setelah domain `.my.id` aktif
 - [ ] `og:image` dan JSON-LD `image` diubah ke URL absolut setelah deploy
-- [ ] CV diperkecil — sekarang **7,6 MB** (4 halaman berisi gambar PNG
-      resolusi tinggi). Kompres di iLovePDF/Smallpdf atau ekspor ulang dari
-      sumbernya ke kisaran ≤ 1 MB.
 
 ---
 

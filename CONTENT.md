@@ -19,7 +19,7 @@ ditandai komentar `<!-- ═══ NAMA BAGIAN ═══ -->`.
 | Domisili | Jakarta, Indonesia | Eyebrow hero, butir Tentang |
 | Status | Terbuka untuk Freelance | Badge di bawah foto |
 | Foto profil | `assets/img/me.jpeg` (1056×1408, 207 KB) | Hero `<img>` |
-| CV | `assets/cv/CV_Muhamad_Nur_Hidayat.pdf` (7,6 MB) | Tombol "Unduh CV" |
+| CV | `assets/cv/CV_Muhamad_Nur_Hidayat.pdf` (476 KB) | Tombol "Unduh CV" |
 
 ## 2. Angka kunci (3 kartu di bawah tombol hero)
 
@@ -39,8 +39,8 @@ Tiga paragraf ringkasan (jaringan komputer, pengembangan web, hardware, UI/UX)
 | Jenjang | Tahun | Institusi | Jurusan |
 |---|---|---|---|
 | SMK | 2019–2022 | SMK Negeri 1 Jakarta · Jakarta | Rekayasa Perangkat Lunak |
-| SMP | 2016–2018 | SMP Negeri 1 Bangil | — |
-| SD | 2010–2015 | SDN Kalirejo 1 | — |
+| SMP | 2016–2019 | SMP Negeri 1 Bangil | — |
+| SD | 2009–2015 | SDN Kalirejo 1 | — |
 
 ## 5. Karier
 
@@ -58,7 +58,19 @@ Tiga paragraf ringkasan (jaringan komputer, pengembangan web, hardware, UI/UX)
 | Akses CCTV Toko Indomaret melalui Website | 2026 | HTML, TailwindCSS, JS |
 | Money Management (PWA) | 2026 | HTML, CSS, JSON, Vercel |
 
-## 7. Keahlian
+## 7. Sertifikasi
+
+| Sertifikat | Kualifikasi | Lembaga | Tanggal | Nomor |
+|---|---|---|---|---|
+| Pemrograman Komputer | KKNI Level II — Rekayasa Perangkat Lunak | LSP SMK Negeri 2 Jakarta | 15 Juni 2022 | 62010 3514 2 0002349 |
+| Computer Technical Support | Pemeliharaan dan Perbaikan Komputer | LSP Tenaga Kerja DKI Jakarta | 25 November 2022 | 72500 4131 0 0018146 |
+
+Keduanya **Sertifikat Kompetensi BNSP** dan tercantum di halaman 3–4 berkas CV.
+Masa berlaku masing-masing 3 tahun, jadi keduanya sudah lewat masa berlaku
+(jatuh tempo 2025). Kalau ada sertifikat baru, tambahkan kartu di bagian
+`id="sertifikasi"`.
+
+## 8. Keahlian
 
 | Kelompok | Isi |
 |---|---|
@@ -67,16 +79,16 @@ Tiga paragraf ringkasan (jaringan komputer, pengembangan web, hardware, UI/UX)
 | Analisis & Manajemen | Menganalisa masalah dan mencari solusi, Membuat pekerjaan lebih cepat dan efisien |
 | Soft Skills | Public Speaking, Bahasa Inggris |
 
-## 8. Aset
+## 9. Aset
 
 | Aset | Lokasi | Spesifikasi |
 |---|---|---|
 | Foto profil | `assets/img/me.jpeg` | 1056×1408, 207 KB |
 | Kartu sosial | `assets/img/og-image.png` | 1200×630, PNG |
-| CV | `assets/cv/CV_Muhamad_Nur_Hidayat.pdf` | 4 halaman, 7,6 MB — **perlu diperkecil** |
+| CV | `assets/cv/CV_Muhamad_Nur_Hidayat.pdf` | 4 halaman (2 halaman CV + 2 lembar sertifikat), 476 KB |
 | Favicon | `assets/favicon.svg` | — |
 
-## 9. Kontak & Media Sosial
+## 10. Kontak & Media Sosial
 
 | Field | Nilai |
 |---|---|
@@ -88,17 +100,19 @@ Tiga paragraf ringkasan (jaringan komputer, pengembangan web, hardware, UI/UX)
 
 ---
 
-## Perlu keputusan Anda
+## Sudah diputuskan
 
-Hal-hal berikut **tidak saya ubah** karena menyangkut fakta pribadi:
+1. **Tahun pendidikan** — SD 2009–2015, SMP 2016–2019, SMK 2019–2022
+   (masing-masing 6/3/3 tahun, bersambung).
+2. **Pindah kota antar jenjang** — memang begitu, dibiarkan.
+3. **"7 proyek"** di kartu hero — dibiarkan meski kartu Pengalaman hanya 3.
+4. **"2 sertifikasi"** — sudah cocok dengan bagian Sertifikasi (2 kartu BNSP).
+5. **"Money Management APK"** — judul diganti menjadi "Money Management".
 
-1. **Tahun pendidikan berlubang.** SD 2010–2015 (5 tahun), SMP 2016–2018
-   (2 tahun), SMK 2019–2022. Kalau maksudnya 2010–2016 / 2016–2019 /
-   2019–2022, saya bisa rapikan.
-2. **Lokasi sekolah tidak seragam.** SMK Negeri 1 **Jakarta**, sementara SMP
-   Negeri 1 **Bangil** dan SDN Kalirejo 1 (Pasuruan). Pastikan yang benar.
-3. **"7 proyek"** di kartu hero, tapi bagian Pengalaman hanya memuat 3 kartu.
-4. **"2 sertifikasi"** di kartu hero, tapi tidak ada bagian sertifikasi.
-5. **"Money Management APK"** judulnya APK, isi paragrafnya menyebut PWA.
-6. **Jabatan di halaman berbeda-beda.** Hero: NOC & Frontend Developer &
-   UI/UX Designer. Karier: Senior Staff. (Footer sudah diseragamkan.)
+## Masih perlu keputusan Anda
+
+1. **Jabatan berbeda antar bagian.** Hero: NOC & Frontend Developer & UI/UX
+   Designer. Karier: Senior Staff. CV: IT Support & Entry Data Processing.
+2. **Nama sekolah vs lembaga sertifikat.** Pendidikan menulis **SMK Negeri 1
+   Jakarta**, sedangkan sertifikat 2022 diterbitkan **LSP SMK Negeri 2
+   Jakarta**. Pastikan keduanya memang benar.
