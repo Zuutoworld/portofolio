@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* ── Dark mode driven by a `.dark` class on <html> ───────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Source scanning (index.html + JS modules hold class names) ─────── */
+@source "../index.html";
+@source "../src/js";
+
+/* ── Design tokens (runtime variables, flipped by [.dark]) ──────────── */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Surfaces */
+    --c-paper: #fbf9f5;
+    --c-paper-2: #f3efe7;
+    --c-card: #ffffff;
+
+    /* Text */
+    --c-ink: #0f172a;
+    --c-ink-muted: #4a5568;
+    --c-ink-faint: #626974;
+
+    /* Lines */
+    --c-line: #e4ddd1;
+    --c-line-strong: #cdc4b4;
+
+    /* Accent — deep terracotta, 6.4:1 on paper */
+    --c-accent: #9d4517;
+    --c-accent-hover: #83380f;
+    --c-accent-soft: #fbeee4;
+    --c-accent-ring: #d98a55;
+    --c-on-accent: #ffffff;
+    --c-scrim: #0b1017;
+
+    /* Type families */
+    --ff-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ff-display: "Newsreader", "Iowan Old Style", "Palatino Linotype",
+      Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+
+    /* Motion */
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --c-paper: #0b1017;
+    --c-paper-2: #121a25;
+    --c-card: #101823;
+
+    --c-ink: #f4f1ea;
+    --c-ink-muted: #b3bcc9;
+    --c-ink-faint: #8e99a8;
+
+    --c-line: #24303f;
+    --c-line-strong: #354455;
+
+    --c-accent: #ee9a63;
+    --c-accent-hover: #f7b184;
+    --c-accent-soft: #2b1d12;
+    --c-accent-ring: #b96a37;
+    --c-on-accent: #180d04;
+  }
+}
+
+/* ── Expose tokens as Tailwind utilities (bg-paper, text-ink, …) ────── */
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-ink-faint: var(--c-ink-faint);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-on-accent: var(--c-on-accent);
+  --color-scrim: var(--c-scrim);
+
+  --font-sans: var(--ff-sans);
+  --font-display: var(--ff-display);
+
+  --radius-card: 1rem;
+}
+
+/* ── Base element styles ────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Smooth scrolling only when the visitor has not asked for less motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--ff-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ff-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background-color: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  /* Respect reduced-motion for every transition we ship */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Components ─────────────────────────────────────────────────────── */
+@layer components {
+  /* Skip link: hidden until focused */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    border-radius: 0.5rem;
+    background-color: var(--c-accent);
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--c-on-accent);
+    transition: top 0.2s var(--ease-out-soft);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Sticky header that gains a surface once the page scrolls */
+  .site-header {
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft),
+      backdrop-filter 0.3s var(--ease-out-soft);
+  }
+  .site-header.is-scrolled {
+    background-color: color-mix(in srgb, var(--c-paper) 82%, transparent);
+    border-bottom-color: var(--c-line);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+  }
+
+  /* Kunci gulir halaman saat drawer seluler terbuka */
+  html.nav-open,
+  html.nav-open body {
+    overflow: hidden;
+  }
+
+  /* Mobile drawer panel */
+  .nav-panel {
+    transform: translateX(100%);
+    transition: transform 0.32s var(--ease-out-soft);
+  }
+  .nav-panel[data-open="true"] {
+    transform: translateX(0);
+  }
+  .nav-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.32s var(--ease-out-soft),
+      visibility 0.32s var(--ease-out-soft);
+  }
+  .nav-backdrop[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Scroll reveal — only active when JS is available */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.65s var(--ease-out-soft),
+      transform 0.65s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Editorial underline used on inline links */
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--c-line-strong);
+    transition: text-decoration-color 0.2s var(--ease-out-soft);
+  }
+  .link-underline:hover {
+    text-decoration-color: var(--c-accent);
+  }
+
+  /* Timeline rail — the rail x-position and the dot are derived from the
+     same gutter so they always line up, at every breakpoint. */
+  .timeline {
+    --rail-x: 0.5rem;
+    --dot-size: 0.875rem;
+    --gutter: 2.25rem;
+    position: relative;
+    padding-left: var(--gutter);
+  }
+  @media (min-width: 48rem) {
+    .timeline {
+      --dot-size: 1rem;
+      --gutter: 2.75rem;
+    }
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: var(--rail-x);
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 1px;
+    background-color: var(--c-line-strong);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    top: 0.125rem;
+    left: calc(var(--rail-x) - var(--gutter) - var(--dot-size) / 2);
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 9999px;
+    border: 2px solid var(--c-accent);
+    background-color: var(--c-paper);
+  }
+}
