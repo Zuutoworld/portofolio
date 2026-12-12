@@ -133,8 +133,12 @@ Karena semua path bersifat relatif, situs langsung jalan di sub-path
 
 ### Netlify
 
-- Drag-and-drop folder proyek ke app.netlify.com, atau
-- Hubungkan repo → **Build command:** `npm run build` · **Publish directory:** `.`
+`netlify.toml` sudah ada, jadi build command (`npm run build`) dan publish
+directory (`.`) terisi otomatis — cukup **Add new project → Import from Git**
+lalu pilih repo. Setiap `git push` ke `main` akan otomatis deploy ulang.
+
+Alternatif tanpa repo: `npx netlify-cli deploy --dir=. --prod` setelah
+`npx netlify-cli login`.
 
 ### Vercel
 

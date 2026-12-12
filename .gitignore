@@ -1,7 +1,27 @@
+# Dependensi
 node_modules/
+
+# Berkas sistem operasi
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Log
 *.log
+npm-debug.log*
+
+# Rahasia — jangan pernah di-commit
 .env
 .env.*
+*.pem
+*.key
 
-# dist/styles.css IS committed on purpose so the site works without a build step.
+# Status CLI deploy (berisi ID situs, jangan ikut naik)
+.netlify/
+.vercel/
+
+# Editor
+.vscode/
+.idea/
+
+# dist/styles.css SENGAJA di-commit supaya situs bisa dibuka tanpa build.
