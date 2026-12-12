@@ -1,140 +1,104 @@
-# CONTENT.md — Isi Data Portofolio Anda
+# CONTENT.md — Isi Situs Saat Ini
 
-Situs ini sengaja dibangun dengan **placeholder** karena data asli Anda belum
-tersedia. File ini adalah satu-satunya tempat yang perlu Anda lengkapi.
+Situs sudah terisi dengan data asli. File ini adalah **catatan sumber data**:
+apa yang terpasang, di mana letaknya di `index.html`, dan apa yang masih perlu
+keputusan Anda.
 
-> **Aturan penting:** saya tidak mengarang institusi, gelar, perusahaan, tanggal,
-> atau angka. Semua isi harus berasal dari Anda.
-
-## Cara mengisi
-
-Ada dua pilihan:
-
-**A. Cepat — cari & ganti di `index.html`**
-Setiap placeholder memakai tanda kurung siku, mis. `[Nama Lengkap Anda]`.
-Buka `index.html` di editor, lalu ganti satu per satu. Setiap lokasi sudah
-ditandai komentar `<!-- ✏️ GANTI: ... -->`.
-
-**B. Lengkapi file ini dulu**
-Isi tabel di bawah, lalu kirimkan kembali ke saya agar saya terapkan sekaligus.
+Semua teks ada di `index.html`; tidak ada file data terpisah. Setiap bagian
+ditandai komentar `<!-- ═══ NAMA BAGIAN ═══ -->`.
 
 ---
 
 ## 1. Identitas & Hero
 
-| Field | Nilai Anda | Muncul di |
+| Field | Nilai terpasang | Lokasi |
 |---|---|---|
-| Nama lengkap | `[Nama Lengkap Anda]` | Hero `h1`, footer, `<title>`, JSON-LD |
-| Nama singkat (header) | `[Nama Singkat]` | Header kiri |
-| Inisial (2 huruf) | `NL` | Logo bulat di header + favicon |
-| Jabatan profesional | `[Jabatan Profesional]` | Hero, footer, `<title>`, JSON-LD |
-| Kota / domisili | `[Kota, Indonesia]` | Eyebrow hero |
-| Tagline (1–2 kalimat) | — | Hero paragraf |
-| Status saat ini | `[Status — mis. Terbuka untuk peluang]` | Badge di bawah foto |
-| Foto profil | lihat bagian 8 | Hero `img` |
-| CV (opsional) | lihat bagian 8 | Tombol "Unduh CV" (masih dikomentari) |
+| Nama lengkap | Muhamad Nur Hidayat | `h1#hero-title`, footer, `<title>`, JSON-LD |
+| Nama singkat | Sahrul | Logo header (`Sahrul Portofolio`) |
+| Jabatan | Network Operations Center & Frontend Developer & UI/UX Designer | Hero, `og:title`, JSON-LD, footer |
+| Domisili | Jakarta, Indonesia | Eyebrow hero, butir Tentang |
+| Status | Terbuka untuk Freelance | Badge di bawah foto |
+| Foto profil | `assets/img/me.jpeg` (1056×1408, 207 KB) | Hero `<img>` |
+| CV | `assets/cv/CV_Muhamad_Nur_Hidayat.pdf` (7,6 MB) | Tombol "Unduh CV" |
 
 ## 2. Angka kunci (3 kartu di bawah tombol hero)
 
-| Field | Nilai Anda |
-|---|---|
-| Tahun pengalaman | `[X]` |
-| Jumlah proyek | `[XX]` |
-| Jumlah sertifikasi | `[X]` |
-
-## 3. Tentang (2–3 paragraf)
-
-1. **Paragraf 1 — siapa Anda:** bidang keahlian, peran, industri, durasi pengalaman.
-2. **Paragraf 2 — cara kerja Anda:** metodologi, spesialisasi, hasil yang berulang.
-3. **Paragraf 3 — tujuan ke depan:** jenis peran/kolaborasi yang Anda cari.
-
-Tiga poin di bawah paragraf (sudah ada, tinggal diedit):
-
-- Lokasi / domisili
-- Preferensi kerja (onsite / hybrid / remote)
-- Bahasa yang dikuasai
-
-## 4. Pendidikan (urut dari terbaru)
-
-| Jenjang | Tahun | Program Studi / Jurusan | Institusi | Kota | Catatan (IPK, skripsi, beasiswa) |
-|---|---|---|---|---|---|
-| S1 / D4 | 2016–2020 | `[Nama Program Studi]` | `[Nama Universitas]` | `[Kota]` | `IPK [X.XX] / 4.00` |
-| SMA / SMK | 2013–2016 | `[Jurusan]` | `[Nama Sekolah]` | `[Kota]` | `[prestasi]` |
-| SMP | 2010–2013 | — | `[Nama Sekolah]` | `[Kota]` | — |
-| SD | 2004–2010 | — | `[Nama Sekolah]` | `[Kota]` | — |
-
-## 5. Karier (urut dari terbaru)
-
-Salin blok ini untuk setiap posisi:
-
 | Field | Nilai |
 |---|---|
-| Periode | `2023 — Sekarang` |
-| Jabatan | `[Jabatan]` |
-| Perusahaan | `[Nama Perusahaan]` |
-| Lokasi / mode kerja | `[Kota]` / Remote |
-| Pencapaian 1 (dengan angka) | — |
-| Pencapaian 2 | — |
-| Pencapaian 3 | — |
+| Pengalaman | 4 — tahun bekerja |
+| Proyek | 7 — terselesaikan |
+| Sertifikasi | 2 — profesional |
 
-> Saran: tulis pencapaian sebagai **hasil + angka**, bukan daftar tugas.
+## 3. Tentang
 
-## 6. Pengalaman & Proyek (3–6 kartu)
+Tiga paragraf ringkasan (jaringan komputer, pengembangan web, hardware, UI/UX)
++ dua butir: `Jakarta, Indonesia` dan `Bahasa: Indonesia, Inggris`.
 
-| Kategori | Nama proyek/kegiatan | Peran | Tahun | Deskripsi (masalah → pendekatan → hasil) | Tag |
-|---|---|---|---|---|---|
-| `[Kategori]` | `[Nama Proyek]` | `[Peran]` | 2024 | — | `[Teknologi]`, `[Metode]` |
+## 4. Pendidikan
 
-## 7. Keahlian (4 kelompok)
+| Jenjang | Tahun | Institusi | Jurusan |
+|---|---|---|---|
+| SMK | 2019–2022 | SMK Negeri 1 Jakarta · Jakarta | Rekayasa Perangkat Lunak |
+| SMP | 2016–2018 | SMP Negeri 1 Bangil | — |
+| SD | 2010–2015 | SDN Kalirejo 1 | — |
+
+## 5. Karier
+
+| Periode | Posisi | Perusahaan | Durasi |
+|---|---|---|---|
+| 2023 — Sekarang | Senior Staff | PT Indomarco Prismatama · Jakarta | 3 tahun |
+| 10 Nov 2021 — 7 Agu 2024 | Freelancer | Jakarta Pro Design · Jakarta | 3 tahun |
+| 12 Jan 2021 — 12 Mei 2021 | Internship | PT Solcoat IndoJaya · Jakarta | 4 bulan |
+
+## 6. Pengalaman & Proyek
+
+| Proyek | Tahun | Teknologi |
+|---|---|---|
+| Website monitoring Device Online/Offline Toko | 2025 | GoLang, PostgreSQL, HTML, TailwindCSS, JS |
+| Akses CCTV Toko Indomaret melalui Website | 2026 | HTML, TailwindCSS, JS |
+| Money Management (PWA) | 2026 | HTML, CSS, JSON, Vercel |
+
+## 7. Keahlian
 
 | Kelompok | Isi |
 |---|---|
-| Keahlian Teknis | `[Keahlian 1]`, `[Keahlian 2]`, `[Keahlian 3]` |
-| Perangkat & Tools | `[Alat 1]`, `[Alat 2]`, `[Alat 3]` |
-| Analisis & Manajemen | `[Keahlian 1]`, `[Keahlian 2]` |
-| Soft Skills | `[Soft skill 1]`, `[Soft skill 2]`, `[Soft skill 3]` |
+| Keahlian Teknis | Pemrograman Web & Aplikasi, Jaringan Komputer, Hardware & Troubleshooting |
+| Perangkat & Tools | Visual Studio Code, Antigravity, Winbox |
+| Analisis & Manajemen | Menganalisa masalah dan mencari solusi, Membuat pekerjaan lebih cepat dan efisien |
+| Soft Skills | Public Speaking, Bahasa Inggris |
 
-## 8. Aset yang perlu Anda siapkan
+## 8. Aset
 
-| Aset | Lokasi tujuan | Spesifikasi |
+| Aset | Lokasi | Spesifikasi |
 |---|---|---|
-| **Foto profil** | `assets/img/profile.webp` | Wajah jelas, rasio 4:5, sisi terpanjang ≥ 1000px, **≤ 150 KB** |
-| Fallback foto | `assets/img/profile.jpg` | Format lama untuk browser tanpa WebP (opsional) |
-| **CV PDF** | `assets/cv/CV.pdf` | Setelah file ada, hapus komentar tombol "Unduh CV" di `index.html` |
-| Gambar OG | `assets/img/og-image.png` | **1200×630 px, PNG/JPG** — SVG tidak didukung WhatsApp/Facebook/LinkedIn |
-
-Setelah menaruh foto, ubah blok `img` di hero menjadi:
-
-```html
-<picture>
-  <source srcset="assets/img/profile.webp" type="image/webp" />
-  <img
-    src="assets/img/profile.jpg"
-    alt="Foto profil [Nama Lengkap]"
-    width="800"
-    height="1000"
-    fetchpriority="high"
-    decoding="async"
-    class="h-auto w-full object-cover"
-  />
-</picture>
-```
+| Foto profil | `assets/img/me.jpeg` | 1056×1408, 207 KB |
+| Kartu sosial | `assets/img/og-image.png` | 1200×630, PNG |
+| CV | `assets/cv/CV_Muhamad_Nur_Hidayat.pdf` | 4 halaman, 7,6 MB — **perlu diperkecil** |
+| Favicon | `assets/favicon.svg` | — |
 
 ## 9. Kontak & Media Sosial
 
-| Field | Nilai | Dipakai di |
-|---|---|---|
-| Email | `email@contoh.com` | Tombol kontak, drawer, JSON-LD |
-| WhatsApp | `6281234567890` (format internasional, tanpa `+`) | `https://wa.me/<nomor>` |
-| LinkedIn | `username` | `https://www.linkedin.com/in/<username>` |
-| GitHub | `username` | `https://github.com/<username>` |
-| Domain | `contoh-domain.com` | `<link rel="canonical">`, `og:url`, JSON-LD |
+| Field | Nilai |
+|---|---|
+| Email | `sahrulbasyid1111@gmail.com` |
+| WhatsApp | `6287763717321` (`https://wa.me/6287763717321`) |
+| LinkedIn | `muhamad-nur-hidayat-146363243` |
+| GitHub | `Zuutoworld` |
+| Domain | belum ada — `canonical` & `og:url` sengaja dihapus |
 
-## 10. Setelah semua terisi — cek sendiri
+---
 
-- [ ] Tidak ada lagi tanda `[ ... ]` di halaman (cari `[` di `index.html`)
-- [ ] Nama di `<title>`, `og:title`, dan JSON-LD sudah sama
-- [ ] Semua tautan sosial sudah dibuka dan mengarah ke profil yang benar
-- [ ] `<time datetime="YYYY-MM-DD">` di footer diperbarui ke tanggal hari ini
-- [ ] Foto profil sudah diganti (bukan lagi monogram "NL")
-- [ ] `npm run build` dijalankan ulang
+## Perlu keputusan Anda
+
+Hal-hal berikut **tidak saya ubah** karena menyangkut fakta pribadi:
+
+1. **Tahun pendidikan berlubang.** SD 2010–2015 (5 tahun), SMP 2016–2018
+   (2 tahun), SMK 2019–2022. Kalau maksudnya 2010–2016 / 2016–2019 /
+   2019–2022, saya bisa rapikan.
+2. **Lokasi sekolah tidak seragam.** SMK Negeri 1 **Jakarta**, sementara SMP
+   Negeri 1 **Bangil** dan SDN Kalirejo 1 (Pasuruan). Pastikan yang benar.
+3. **"7 proyek"** di kartu hero, tapi bagian Pengalaman hanya memuat 3 kartu.
+4. **"2 sertifikasi"** di kartu hero, tapi tidak ada bagian sertifikasi.
+5. **"Money Management APK"** judulnya APK, isi paragrafnya menyebut PWA.
+6. **Jabatan di halaman berbeda-beda.** Hero: NOC & Frontend Developer &
+   UI/UX Designer. Karier: Senior Staff. (Footer sudah diseragamkan.)

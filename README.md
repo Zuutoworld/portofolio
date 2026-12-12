@@ -52,10 +52,11 @@ npm run build        # kompilasi sekali + minify
 │       └── reveal.js       # animasi muncul saat digulir
 ├── assets/
 │   ├── favicon.svg
-│   ├── cv/                 # taruh CV.pdf di sini (opsional)
+│   ├── cv/
+│   │   └── CV_Muhamad_Nur_Hidayat.pdf
 │   └── img/
-│       ├── profile.svg     # placeholder foto — ganti dengan foto Anda
-│       └── og-image.svg    # placeholder kartu sosial
+│       ├── me.jpeg         # foto profil (1056×1408)
+│       └── og-image.png    # kartu sosial 1200×630
 ├── dist/
 │   └── styles.css          # hasil build (di-commit)
 └── package.json
@@ -65,23 +66,27 @@ npm run build        # kompilasi sekali + minify
 
 ## 3. Mengubah isi
 
-Semua teks ada di `index.html`. Placeholder ditandai kurung siku, mis.
-`[Nama Lengkap Anda]`, dan setiap lokasi punya komentar `<!-- ✏️ GANTI: ... -->`.
+Semua teks ada di `index.html` — tidak ada file data terpisah. Setiap bagian
+ditandai komentar `<!-- ═══ NAMA BAGIAN ═══ -->`.
 
 Panduan lengkap per bagian ada di **[CONTENT.md](./CONTENT.md)**.
 
 ### Mengganti foto profil
 
-1. Simpan foto sebagai WebP, rasio 4:5, **≤ 150 KB** → `assets/img/profile.webp`
-2. Ganti blok `<img src="assets/img/profile.svg" …>` di hero dengan `<picture>`
-   (contohnya ada di CONTENT.md bagian 8).
+1. Simpan foto dengan rasio **3:4**, lebar ≥ 1000 px, **≤ 250 KB** →
+   `assets/img/me.jpeg`.
+2. Perbarui `src`, `alt`, `width`, dan `height` pada `<img>` di bagian hero
+   supaya tidak ada pergeseran tata letak saat gambar dimuat.
 3. Jalankan `npm run build`.
 
 ### Mengganti gambar OG (kartu saat dibagikan)
 
-Buat PNG/JPG **1200×630 px**, simpan sebagai `assets/img/og-image.png`, lalu
-perbarui `og:image` dan `twitter:image` di `<head>`. **SVG tidak didukung**
-oleh WhatsApp, Facebook, dan LinkedIn.
+`assets/img/og-image.png` (1200×630) sudah dibuat dan sudah dirujuk oleh
+`og:image` serta `twitter:image`. Kalau foto atau jabatan berubah, buat ulang
+gambar **1200×630 px** di Canva/Figma lalu timpa file yang sama.
+
+**SVG tidak didukung** oleh WhatsApp, Facebook, dan LinkedIn — jangan kembali
+ke format SVG.
 
 ---
 
@@ -124,8 +129,7 @@ git push -u origin main
 
 Lalu **Settings → Pages → Deploy from branch → `main` / `root`**.
 Karena semua path bersifat relatif, situs langsung jalan di sub-path
-(`username.github.io/repo/`). Perbarui `canonical` dan `og:url` setelah
-domain akhirnya diketahui.
+(`username.github.io/repo/`).
 
 ### Netlify
 
@@ -137,18 +141,49 @@ domain akhirnya diketahui.
 Import repo → **Framework preset:** Other · **Build command:** `npm run build` ·
 **Output directory:** `.`
 
+### Memakai domain `.my.id`
+
+`.my.id` hanya nama domain; tempat menaruh filenya tetap hosting di atas.
+Urutannya:
+
+1. **Beli domain** di registrar/reseller berlisensi PANDI — misalnya Rumahweb,
+   Domainesia, IDCloudHost, atau Niagahoster. Harga promo tahun pertama
+   biasanya Rp10–15 ribu, lalu normal di tahun berikutnya.
+2. **Deploy situs** ke Netlify / Vercel / Cloudflare Pages / GitHub Pages
+   (bagian di atas).
+3. **Sambungkan domain** di dashboard hosting → *Add custom domain* →
+   masukkan `namadomain.my.id`.
+4. **Atur DNS** di panel registrar:
+   - `A` → IP yang diberikan hosting, atau
+   - `CNAME` untuk `www` → `namadomain.netlify.app` (sesuai instruksi hosting).
+5. Tunggu propagasi DNS (5 menit–24 jam), lalu aktifkan **HTTPS/SSL gratis**.
+6. Setelah domain hidup, tambahkan kembali di `<head>`:
+
+   ```html
+   <link rel="canonical" href="https://namadomain.my.id/" />
+   <meta property="og:url" content="https://namadomain.my.id/" />
+   ```
+
+   Keduanya sengaja dihapus sementara supaya tidak menunjuk domain orang lain.
+   Setelah itu ganti `og:image` dan JSON-LD `image` menjadi URL absolut
+   (`https://namadomain.my.id/assets/img/og-image.png`) agar terbaca scraper.
+
 ---
 
 ## 6. Sebelum go-live — daftar periksa
 
-- [ ] Semua placeholder `[ ... ]` sudah diganti (cari `[` di `index.html`)
-- [ ] Foto profil sudah diganti, ukuran ≤ 150 KB
-- [ ] `og-image.png` 1200×630 sudah dibuat dan `og:image` diperbarui
-- [ ] `canonical`, `og:url`, dan `og:twitter` memakai domain asli
-- [ ] JSON-LD (`alumniOf`, `worksFor`, `sameAs`) sudah sesuai kenyataan
-- [ ] `<time datetime>` di footer diperbarui
-- [ ] `npm run build` dijalankan ulang setelah semua perubahan
-- [ ] Uji buka dengan JavaScript dimatikan — semua isi tetap terbaca
+- [x] Semua placeholder `[ ... ]` sudah diganti
+- [x] Foto profil terpasang (`assets/img/me.jpeg`, 207 KB)
+- [x] `og-image.png` 1200×630 sudah dibuat dan dirujuk `og:image`
+- [x] JSON-LD (`alumniOf`, `worksFor`, `sameAs`) sesuai data asli
+- [x] `<time datetime>` sudah diperbarui
+- [x] `npm run build` dijalankan ulang
+- [x] Teruji tanpa JavaScript — semua isi tetap terbaca
+- [ ] `canonical` + `og:url` diaktifkan setelah domain `.my.id` aktif
+- [ ] `og:image` dan JSON-LD `image` diubah ke URL absolut setelah deploy
+- [ ] CV diperkecil — sekarang **7,6 MB** (4 halaman berisi gambar PNG
+      resolusi tinggi). Kompres di iLovePDF/Smallpdf atau ekspor ulang dari
+      sumbernya ke kisaran ≤ 1 MB.
 
 ---
 
