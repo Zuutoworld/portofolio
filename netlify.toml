@@ -15,12 +15,16 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
 
+# Nama berkas tidak memakai hash konten, jadi cache panjang akan membuat
+# pengunjung lama memakai CSS/JS/gambar versi lama sampai seminggu — termasuk
+# setelah bug diperbaiki. `must-revalidate` + ETag membuat Netlify tetap
+# menjawab 304 (murah) tanpa risiko versi basi.
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/dist/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
