@@ -283,124 +283,6 @@
           </button>
         </div>
       </div>
-
-      <!-- Backdrop + panel drawer -->
-      <div
-        class="nav-backdrop fixed inset-0 z-40 bg-scrim/60 lg:hidden"
-        data-nav-backdrop
-        data-open="false"
-        aria-hidden="true"
-      ></div>
-
-      <div
-        id="nav-panel-mobile"
-        class="nav-panel fixed inset-y-0 right-0 z-50 flex w-[min(19rem,85vw)] flex-col border-l border-line bg-paper lg:hidden"
-        data-nav-panel
-        data-open="false"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu navigasi"
-        inert
-      >
-        <div
-          class="flex h-16 items-center justify-between border-b border-line px-5"
-        >
-          <span
-            class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint"
-            >Menu</span
-          >
-          <button
-            type="button"
-            data-nav-close
-            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-muted transition-colors hover:text-ink"
-          >
-            <span class="sr-only">Tutup menu</span>
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <nav
-          aria-label="Navigasi seluler"
-          class="flex-1 overflow-y-auto px-3 py-4"
-        >
-          <ul class="flex flex-col gap-1">
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#tentang"
-                data-nav-link
-                >Tentang</a
-              >
-            </li>
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#pendidikan"
-                data-nav-link
-                >Pendidikan</a
-              >
-            </li>
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#karier"
-                data-nav-link
-                >Karier</a
-              >
-            </li>
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#pengalaman"
-                data-nav-link
-                >Pengalaman</a
-              >
-            </li>
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#keahlian"
-                data-nav-link
-                >Keahlian</a
-              >
-            </li>
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#sertifikasi"
-                data-nav-link
-                >Sertifikasi</a
-              >
-            </li>
-            <li>
-              <a
-                class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
-                href="#kontak"
-                data-nav-link
-                >Kontak</a
-              >
-            </li>
-          </ul>
-        </nav>
-
-        <div class="border-t border-line p-4">
-          <a
-            href="mailto:sahrulbasyid1111@gmail.com"
-            class="flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
-            >Kirim Email</a
-          >
-        </div>
-      </div>
     </header>
 
     <main id="konten-utama">
@@ -1622,6 +1504,131 @@
         </div>
       </div>
     </footer>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         DRAWER SELULER
+         Sengaja diletakkan di luar <header>: header memakai
+         backdrop-filter saat digulir, dan itu menjadikannya containing
+         block bagi keturunan `position: fixed`. Kalau panel tetap di
+         dalam header, ukurannya mengikuti tinggi header (64px) dan
+         panel yang tergeser 100% ke kanan memicu gulir horizontal.
+         ══════════════════════════════════════════════════════════════ -->
+    <div
+      class="nav-backdrop fixed inset-0 z-[60] bg-scrim/60 lg:hidden"
+      data-nav-backdrop
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      id="nav-panel-mobile"
+      class="nav-panel fixed inset-y-0 right-0 z-[70] flex w-[min(19rem,85vw)] flex-col border-l border-line bg-paper lg:hidden"
+      data-nav-panel
+      data-open="false"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu navigasi"
+      inert
+    >
+      <div
+        class="flex h-16 items-center justify-between border-b border-line px-5"
+      >
+        <span
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint"
+          >Menu</span
+        >
+        <button
+          type="button"
+          data-nav-close
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-muted transition-colors hover:text-ink"
+        >
+          <span class="sr-only">Tutup menu</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav
+        aria-label="Navigasi seluler"
+        class="flex-1 overflow-y-auto px-3 py-4"
+      >
+        <ul class="flex flex-col gap-1">
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#tentang"
+              data-nav-link
+              >Tentang</a
+            >
+          </li>
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#pendidikan"
+              data-nav-link
+              >Pendidikan</a
+            >
+          </li>
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#karier"
+              data-nav-link
+              >Karier</a
+            >
+          </li>
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#pengalaman"
+              data-nav-link
+              >Pengalaman</a
+            >
+          </li>
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#keahlian"
+              data-nav-link
+              >Keahlian</a
+            >
+          </li>
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#sertifikasi"
+              data-nav-link
+              >Sertifikasi</a
+            >
+          </li>
+          <li>
+            <a
+              class="block rounded-xl px-4 py-3 text-base font-medium text-ink-muted transition-colors hover:bg-paper-2 hover:text-ink aria-[current=true]:text-accent"
+              href="#kontak"
+              data-nav-link
+              >Kontak</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="border-t border-line p-4">
+        <a
+          href="mailto:sahrulbasyid1111@gmail.com"
+          class="flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+          >Kirim Email</a
+        >
+      </div>
+    </div>
 
     <script src="src/js/theme.js" defer></script>
     <script src="src/js/nav.js" defer></script>

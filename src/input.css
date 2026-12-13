@@ -93,6 +93,13 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
+    /* Jaring pengaman: tidak ada bagian halaman yang boleh bisa digeser ke
+       samping. `clip` dipakai (bukan `hidden`) supaya tidak membuat scroll
+       container baru — header sticky tetap menempel di viewport. `hidden`
+       dulu dipasang sebagai fallback untuk browser yang belum mengenal
+       `clip`. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Smooth scrolling only when the visitor has not asked for less motion */

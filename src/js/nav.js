@@ -140,7 +140,7 @@
     panel.setAttribute("inert", "");
     document.removeEventListener("keydown", onKeydown);
 
-    if (lastFocused && typeof lastFocused.focus === "function") {
+    if (lastFocused && lastFocused !== document.body && typeof lastFocused.focus === "function") {
       lastFocused.focus();
     } else {
       /* Jangan pernah meninggalkan fokus di <body> — kembalikan ke tombol menu. */
